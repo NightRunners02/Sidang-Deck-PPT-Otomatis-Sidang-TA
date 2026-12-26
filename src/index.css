@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes spin-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin-ccw {
+  animation: spin-ccw 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  html.dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth Mode Malam (Dark Mode) adaptation across app chrome while preserving SlideCanvas presentation theme */
+html.dark .bg-slate-50:not([data-slide-canvas] *) {
+  background-color: #0b1120;
+}
+html.dark .bg-slate-50\/70:not([data-slide-canvas] *),
+html.dark .bg-slate-50\/80:not([data-slide-canvas] *) {
+  background-color: rgba(15, 23, 42, 0.85);
+}
+html.dark .bg-white:not([data-slide-canvas] *) {
+  background-color: #111827;
+}
+html.dark .bg-slate-100:not([data-slide-canvas] *) {
+  background-color: #1e293b;
+}
+html.dark .bg-slate-100\/90:not([data-slide-canvas] *) {
+  background-color: rgba(30, 41, 59, 0.92);
+}
+html.dark .border-slate-200:not([data-slide-canvas] *) {
+  border-color: #1f2937;
+}
+html.dark .border-slate-300:not([data-slide-canvas] *) {
+  border-color: #334155;
+}
+html.dark .border-slate-100:not([data-slide-canvas] *) {
+  border-color: #1e293b;
+}
+html.dark .divide-slate-100 > :not(:first-child) {
+  border-color: #1e293b;
+}
+html.dark .divide-slate-200 > :not(:first-child) {
+  border-color: #1f2937;
+}
+html.dark .text-slate-900:not([data-slide-canvas] *) {
+  color: #f1f5f9;
+}
+html.dark .text-slate-800:not([data-slide-canvas] *) {
+  color: #e2e8f0;
+}
+html.dark .text-slate-700:not([data-slide-canvas] *) {
+  color: #cbd5e1;
+}
+html.dark .text-slate-600:not([data-slide-canvas] *) {
+  color: #94a3b8;
+}
+html.dark .text-slate-500:not([data-slide-canvas] *) {
+  color: #94a3b8;
+}
+html.dark input:not([type="range"]):not([type="checkbox"]),
+html.dark textarea,
+html.dark select {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+html.dark .hover\:bg-slate-50:hover:not([data-slide-canvas] *) {
+  background-color: #1e293b;
+}
+html.dark .bg-emerald-50\/70:not([data-slide-canvas] *),
+html.dark .bg-emerald-50:not([data-slide-canvas] *) {
+  background-color: rgba(6, 78, 59, 0.35);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #a7f3d0;
+}
+html.dark .text-emerald-800:not([data-slide-canvas] *),
+html.dark .text-emerald-800\/90:not([data-slide-canvas] *),
+html.dark .text-emerald-700:not([data-slide-canvas] *),
+html.dark .text-emerald-900:not([data-slide-canvas] *) {
+  color: #6ee7b7;
+}
+html.dark .bg-amber-50\/80:not([data-slide-canvas] *),
+html.dark .bg-amber-50\/70:not([data-slide-canvas] *),
+html.dark .bg-amber-50:not([data-slide-canvas] *) {
+  background-color: rgba(120, 53, 15, 0.35);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+html.dark .text-amber-900:not([data-slide-canvas] *),
+html.dark .text-amber-800:not([data-slide-canvas] *) {
+  color: #fcd34d;
+}
+html.dark .bg-red-50\/40:not([data-slide-canvas] *),
+html.dark .bg-red-50\/20:not([data-slide-canvas] *),
+html.dark .bg-red-50:not([data-slide-canvas] *) {
+  background-color: rgba(127, 29, 29, 0.28);
+}
+
+/* Official Google Sign-In Material Button Styling */
+.gsi-material-button {
+  user-select: none;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  letter-spacing: 0.01em;
+  outline: none;
+  overflow: hidden;
+  padding: 0 18px;
+  position: relative;
+  text-align: center;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.gsi-material-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.gsi-material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gsi-material-button-icon {
+  height: 18px;
+  width: 18px;
+  min-width: 18px;
+}
+
+/* Subtle custom scrollbars for editor rails */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

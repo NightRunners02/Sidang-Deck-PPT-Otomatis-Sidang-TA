@@ -1,0 +1,6 @@
+{
+  "name": "SidangDeck — PPT Otomatis Sidang TA",
+  "description": "Generator presentasi PowerPoint (.pptx) dan PDF otomatis untuk sidang Tugas Akhir dari dokumen PDF, DOCX, atau Google Docs menggunakan analisis AI terstruktur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
