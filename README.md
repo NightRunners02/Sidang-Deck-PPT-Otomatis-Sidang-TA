@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎓 SidangDeck — Generator PPT Otomatis Sidang TA (UMM)
+# 🎓 SidangDeck - Generator PPT Otomatis Sidang TA (UMM)
 
 **Platform penyusun presentasi sidang Tugas Akhir berbasis analisis dokumen terstruktur untuk menghasilkan berkas PowerPoint (`.pptx`) dan PDF berkualitas akademik secara otomatis.**
 
